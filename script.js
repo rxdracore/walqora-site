@@ -117,55 +117,7 @@
     if (linkedinText) linkedinText.textContent = 'View Walqora on LinkedIn';
   }
 
-  // Contact form: FormSubmit sends enquiries to the configured Walqora inbox.
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!emailReady) {
-        formStatus.textContent = 'Before the form can send enquiries, add your real business email in site-config.js.';
-        formStatus.className = 'form-status error';
-        return;
-      }
-
-      const submitButton = contactForm.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton ? submitButton.innerHTML : '';
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.innerHTML = 'Sending enquiry… <span>↗</span>';
-      }
-      formStatus.textContent = 'Sending your enquiry securely…';
-      formStatus.className = 'form-status';
-
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
-      payload._subject = `New Walqora website enquiry — ${payload.name || 'New contact'}`;
-      payload._template = 'table';
-      payload._replyto = payload.email || '';
-      try {
-        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === false) {
-          throw new Error(result.message || 'The form service could not accept the enquiry.');
-        }
-        contactForm.reset();
-        formStatus.textContent = 'Thank you — your enquiry has been submitted. Walqora will be in touch soon.';
-        formStatus.className = 'form-status success';
-      } catch (error) {
-        formStatus.textContent = 'Your enquiry could not be sent just now. Please email Walqora directly or try again.';
-        formStatus.className = 'form-status error';
-      } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.innerHTML = originalButtonText;
-        }
-      }
-    });
-  }
+  // Enquiry submissions are handled by the embedded Tally form.
 
   // Project video modal.
   const videoModal = document.getElementById('videoModal');

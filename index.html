@@ -266,16 +266,19 @@
               <a class="contact-link" id="linkedinLink" href="#" target="_blank" rel="noopener"><span class="contact-link-icon linkedin-mark">in</span><span><small>LINKEDIN</small><strong id="linkedinText">Connect with Walqora</strong></span><i>↗</i></a>
             </div>
           </div>
-          <form class="contact-form reveal delay-1" id="contactForm">
-            <div class="form-heading"><div><small>PROJECT ENQUIRY</small><h3>Tell me what you have in mind.</h3></div><span>01 — 05</span></div>
-            <label class="form-field"><span>Your name</span><input type="text" name="name" placeholder="Name" autocomplete="name" required></label>
-            <label class="form-field"><span>Work email</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required></label>
-            <label class="form-field"><span>Business / company <i>Optional</i></span><input type="text" name="company" placeholder="Company name" autocomplete="organization"></label>
-            <label class="form-field"><span>What are you looking to build?</span><select name="service" required><option value="" disabled selected>Select a service</option><option>AI-powered personal chatbot</option><option>AI-powered voice assistant</option><option>Business communication system</option><option>CRM automation</option><option>Custom workflow automation</option><option>Not sure yet — let's discuss</option></select></label>
-            <label class="form-field"><span>Tell me a little about the process</span><textarea name="details" rows="3" placeholder="What would you like to automate?" required></textarea></label>
-            <button class="form-submit" type="submit">Send enquiry <span>↗</span></button>
-            <p class="form-status" id="formStatus" aria-live="polite">Enquiries will be sent to the Walqora business email once configured.</p>
-          </form>
+          <div class="contact-form tally-form reveal delay-1" id="contactForm" aria-label="Project enquiry form">
+            <iframe
+              data-tally-src="https://tally.so/embed/aOYrMZ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+              loading="lazy"
+              width="100%"
+              height="694"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              title="Get in Touch with Walqora"
+              style="display:block; width:100%; border:0;">
+            </iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -298,6 +301,31 @@
     </div>
   </div>
 
+  <script>
+    (function () {
+      var embedUrl = "https://tally.so/widgets/embed.js";
+      var loadTallyEmbeds = function () {
+        if (window.Tally && typeof window.Tally.loadEmbeds === "function") {
+          window.Tally.loadEmbeds();
+          return;
+        }
+        document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (frame) {
+          frame.src = frame.dataset.tallySrc;
+        });
+      };
+
+      if (window.Tally && typeof window.Tally.loadEmbeds === "function") {
+        loadTallyEmbeds();
+      } else if (!document.querySelector('script[src="' + embedUrl + '"]')) {
+        var script = document.createElement("script");
+        script.src = embedUrl;
+        script.async = true;
+        script.onload = loadTallyEmbeds;
+        script.onerror = loadTallyEmbeds;
+        document.body.appendChild(script);
+      }
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
